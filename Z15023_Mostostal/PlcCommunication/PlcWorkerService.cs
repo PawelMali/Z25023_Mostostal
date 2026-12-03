@@ -29,7 +29,7 @@ public class PlcWorkerService(
 
     // Zmienne do odczytu aktualnego zlecenia na plc 
     private long _lastOrderReadTimestamp;
-    private const int OrderReadIntervalMs = 500; // 5 sekund
+    private const int OrderReadIntervalMs = 500; // 0,5 sekund
 
     // Stan i timeouty dla kierunku: OD PC DO PLC
     private ToPlcState _toPlcState = ToPlcState.Idle;
@@ -92,7 +92,7 @@ public class PlcWorkerService(
                             // 2. Jeśli to stała awaria, wydłużamy czas kolejnych prób, max do 10 sekund
                             if (_currentReconnectDelayMs < 10000)
                             {
-                                // Zwiększamy o 3 sekundy po każdej nieudanej próbie
+                                // Zwiększamy o 1 sekundę po każdej nieudanej próbie
                                 _currentReconnectDelayMs += 1000;
                                 if (_currentReconnectDelayMs > 10000)
                                     _currentReconnectDelayMs = 10000;

@@ -59,7 +59,7 @@ public class Task51_HandleOrderRequest : IInboundTaskHandler
                 return false;
             }
 
-            // 2.1 Szukamy ostatniej wartości licznika produkcji dla tego zlecenia w tabeli PROZAP_PRZESYLKA
+            // 2.1 Szukamy ostatniej wartości licznika produkcji dla tego zlecenia w tabeli [PROZAP_POZYCJA]
             var lastCounter = await orderRepo.GetProductionCounterAsync(orderFromErp, plcId);
 
             // 3. Reszta logiki identyczna jak w Task 10

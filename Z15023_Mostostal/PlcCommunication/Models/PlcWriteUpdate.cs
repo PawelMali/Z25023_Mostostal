@@ -2,5 +2,5 @@
 
 public sealed record PlcWriteUpdate
 {
-    public short Last_Part_Counter { get; init; }
+    public short? Last_Part_Counter { get; init; }
 }

@@ -12,6 +12,6 @@ public interface IInboundTaskHandler
 
     // Metoda wykonująca logikę taska
     // Zwraca true jeśli task zakończył się sukcesem, false w przypadku błędu
-    // W przypadku błędu, Worker ustawi Error_Status = 1 w strukturze SiemensWriteData
+    // W przypadku błędu, Worker ustawi Error_Status = 2 w strukturze SiemensWriteData
     Task<InboundTaskResult> ExecuteAsync(int plcId, SiemensReadData statusData);
 }
