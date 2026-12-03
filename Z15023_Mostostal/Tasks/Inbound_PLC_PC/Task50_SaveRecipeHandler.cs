@@ -27,7 +27,7 @@ public class Task50_SaveRecipeHandler : IInboundTaskHandler
         _logger = logger;
     }
 
-    public async Task<bool> ExecuteAsync(int plcId, SiemensReadData statusData)
+    public async Task<InboundTaskResult> ExecuteAsync(int plcId, SiemensReadData statusData)
     {
         _logger.LogInformation("Rozpoczęto obsługę Task 50 (Zapis Receptury) dla PLC {PlcId}...", plcId);
 

@@ -29,7 +29,7 @@ public class Task51_HandleOrderRequest : IInboundTaskHandler
         _logger = logger;
     }
 
-    public async Task<bool> ExecuteAsync(int plcId, SiemensReadData statusData)
+    public async Task<InboundTaskResult> ExecuteAsync(int plcId, SiemensReadData statusData)
     {
         // 1. Pobieramy numer zlecenia ze struktury, którą właśnie odczytał Worker co 100ms
         string requestedOrderNo = statusData.OrderNumberReq.ToString();
@@ -59,13 +59,16 @@ public class Task51_HandleOrderRequest : IInboundTaskHandler
                 return false;
             }
 
+            // 2.1 Szukamy ostatniej wartości licznika produkcji dla tego zlecenia w tabeli PROZAP_PRZESYLKA
+            var lastCounter = await orderRepo.GetProductionCounterAsync(orderFromErp, plcId);
+
             // 3. Reszta logiki identyczna jak w Task 10
             string productHash = hashGen.GenerateHash(orderFromErp);
 
             // Zabezpieczamy istnienie definicji produktu w bazie lokalnej
             await recipeRepo.EnsureProductDefinitionExistsAsync(productHash, orderFromErp);
 
-            // Pobieramy recepturę (płaskie 100 kolumn)
+            // Pobieramy recepturę (płaskie 750 kolumn)
             var plcConfig = await recipeRepo.GetConfigForProductAsync(productHash, plcId)
                             ?? new SiemensConfigData { Status = 2 };
 
@@ -80,7 +83,14 @@ public class Task51_HandleOrderRequest : IInboundTaskHandler
             if (w1 && w2)
             {
                 _logger.LogInformation("Dane dla zlecenia {OrderNo} wysłane pomyślnie na żądanie PLC {PlcId}.", requestedOrderNo, plcId);
-                return true; // Sukces Handshake
+                // Sukces Handshake
+                // Zwracamy wynik z aktualizacją licznika produkcji
+                return new InboundTaskResult(true,
+                                                    new PlcWriteUpdate
+                                                    {
+                                                        Last_Part_Counter = lastCounter
+                                                    }
+                                             );
             }
 
             return false;

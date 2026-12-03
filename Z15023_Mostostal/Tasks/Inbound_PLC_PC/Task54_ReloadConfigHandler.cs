@@ -26,7 +26,7 @@ public class Task54_ReloadConfigHandler : IInboundTaskHandler
         _logger = logger;
     }
 
-    public async Task<bool> ExecuteAsync(int plcId, SiemensReadData statusData)
+    public async Task<InboundTaskResult> ExecuteAsync(int plcId, SiemensReadData statusData)
     {
         _logger.LogInformation("Rozpoczęto obsługę Task 54 (Pobranie konfiguracji dla aktualnego zlecenia) dla PLC {PlcId}...", plcId);
 

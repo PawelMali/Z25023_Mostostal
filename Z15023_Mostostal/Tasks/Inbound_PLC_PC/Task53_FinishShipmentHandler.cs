@@ -27,7 +27,7 @@ public class Task53_FinishShipmentHandler : IInboundTaskHandler
         _logger = logger;
     }
 
-    public async Task<bool> ExecuteAsync(int plcId, SiemensReadData statusData)
+    public async Task<InboundTaskResult> ExecuteAsync(int plcId, SiemensReadData statusData)
     {
         _logger.LogInformation("Rozpoczęto obsługę Task 53 (Zakończenie przesyłki) dla PLC {PlcId}...", plcId);
 

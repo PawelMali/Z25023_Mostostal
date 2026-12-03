@@ -28,7 +28,7 @@ public class Task52_UpdateProductionHandler : IInboundTaskHandler
         _logger = logger;
     }
 
-    public async Task<bool> ExecuteAsync(int plcId, SiemensReadData statusData)
+    public async Task<InboundTaskResult> ExecuteAsync(int plcId, SiemensReadData statusData)
     {
         _logger.LogInformation("Rozpoczęto obsługę Task 52 (Aktualizacja Produkcji) dla PLC {PlcId}...", plcId);
 

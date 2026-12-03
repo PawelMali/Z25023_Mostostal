@@ -13,7 +13,7 @@ namespace Z25023_Mostostal.PlcCommunication.Models
         public Int16 Task_Confirm_From_PC;
         public UInt16 Task_Succes_Counter;
         public Int16 Error_Status;
-        public Int16 Part_Status;
+        public Int16 Last_Part_Counter;
         public Int16 Reserve2;
         public Int16 Reserve3;
         public Int16 Reserve4;

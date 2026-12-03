@@ -22,7 +22,7 @@ public class Task60_CalculateCuttingHandler : IInboundTaskHandler
         _logger = logger;
     }
 
-    public async Task<bool> ExecuteAsync(int plcId, SiemensReadData statusData)
+    public async Task<InboundTaskResult> ExecuteAsync(int plcId, SiemensReadData statusData)
     {
         _logger.LogInformation("Rozpoczęto obsługę Task 60 (Przeliczenie i optymalizacja pętli cięcia) dla PLC {PlcId}...", plcId);
 

@@ -1,5 +1,6 @@
-﻿using Microsoft.Data.SqlClient;
-using Dapper;
+﻿using Dapper;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,7 +9,7 @@ using Z25023_Mostostal.Settings;
 
 namespace Z25023_Mostostal.Services;
 
-public class OrderRepository(SettingsManagerService _settings)
+public class OrderRepository(SettingsManagerService _settings, ILogger<OrderRepository> _logger)
 {
     public async Task<IEnumerable<ProductionOrder>> GetPendingOrdersAsync(string orderNumber, string orderPositionNumber)
     {
@@ -84,6 +85,38 @@ public class OrderRepository(SettingsManagerService _settings)
             NRZLEC = order.NRZLEC,
             PLC_ID = plcId
         });
+    }
+
+    public async Task<short> GetProductionCounterAsync(ProductionOrder order, int plcId)
+    {
+        string connectionString = _settings.GetSqlConnectionString();
+
+        using var connection = new SqlConnection(connectionString);
+
+        string sql = @"
+        SELECT TOP 1 SZTUKPOZ
+        FROM [dbo].[PROZAP_POZYCJA]
+        WHERE KOLZLEC = @KOLZLEC
+          AND POZ_WYKWYS = @POZ_WYKWYS
+          AND PLC_ID = @PLC_ID";
+
+        var counter = await connection.QuerySingleOrDefaultAsync<decimal?>(
+            sql, new
+            {
+                KOLZLEC = ProductionOrder.NormalizeText(order.KOLZLEC),
+                POZ_WYKWYS = Math.Round((float)order.POZ_WYKWYS, 2),
+                PLC_ID = plcId
+            });
+
+        decimal value = counter ?? 0;
+
+        if (value < 0 || value > short.MaxValue || value != decimal.Truncate(value))
+        {
+            _logger.LogWarning( "Nieprawidłowy licznik produkcji {Counter} " + "dla zlecenia {OrderNo}, pozycji {Position}, " + "PLC {PlcId}. Przyjęto wartość 0.", value, order.KOLZLEC, order.POZ_WYKWYS, plcId);
+            value = 0;
+        }
+
+        return (short)value;
     }
 
     public async Task InsertCompletedShipmentAsync(ProductionOrder order, int plcId)

@@ -19,7 +19,7 @@ public class InboundTaskRouter
         _logger = logger;
     }
 
-    public async Task<bool> RouteAsync(int taskId, int plcId, SiemensReadData statusData)
+    public async Task<InboundTaskResult> RouteAsync(int taskId, int plcId, SiemensReadData statusData)
     {
         if (_handlers.TryGetValue(taskId, out var handler))
         {
