@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../Z25023_Mostostal_Cięcie/Z25023_Mostostal_Ciecie.Tests/Z25023_Mostostal_Ciecie.Tests.csproj" Id="fce336a4-6524-4a05-9999-76148f8ce53a" />
   <Project Path="../Z25023_Mostostal_Cięcie/Z25023_Mostostal_Cięcie/Z25023_Mostostal_Cięcie.csproj" />
   <Project Path="Z15023_Mostostal/Z25023_Mostostal.csproj" />
 </Solution>
