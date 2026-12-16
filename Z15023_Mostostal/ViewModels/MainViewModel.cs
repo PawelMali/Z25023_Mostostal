@@ -243,12 +243,11 @@ namespace Z25023_Mostostal.ViewModels
             double marginRight = Math.Round(orderData.PSKRAJDL2_DEF, 2);
 
             // Dokładne sprawdzenie trybu seratacji (tylko gdy typ zawiera "X5" lub "X7")
-            string orderType = orderData.TYP?.ToString()?.Trim() ?? "";
-            bool isSerration = orderType.Contains("X5") || orderType.Contains("X7");
+            string typ = orderData.TYP?.ToString()?.Trim().ToLowerInvariant() ?? "";
+            string tft = orderData.TFT?.ToString()?.Trim().ToLowerInvariant() ?? "";
 
-            int cuttingType = 1;
-            if (orderData.TFT.ToString() == "Bednarka")
-                cuttingType = 2;
+            bool isSerration = typ.Contains("x5") || typ.Contains("x7");
+            int cuttingType = tft == "bednarka t" ? 2 : 1;
 
             // Wywołujemy okno z projektu Z25023_Mostostal_Cięcie
             var simWindow = new Z25023_Mostostal_Cięcie.MainWindow(
